@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LinkedIn Clone</title>
+  <!-- Google Fonts: Source Sans 3 & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- GLOBAL HEADER -->
+  <header class="global-header">
+    <div class="header-content">
+      <div class="header-left">
+        <!-- Logo -->
+        <a href="#" class="logo-link" id="logo-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-supported-dps="24x24" fill="currentColor" class="linkedin-logo" width="41" height="41">
+            <path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.7a1.8 1.8 0 111.8-1.8 1.8 1.8 0 01-1.8 1.8zM19 19h-3v-4.8c0-1.4-.6-2.1-1.7-2.1a1.8 1.8 0 00-1.8 1.9V19h-3v-9h3v1.1a3 3 0 012.7-1.4c2 0 3.8 1.3 3.8 4.3z"></path>
+          </svg>
+        </a>
+        <!-- Search bar -->
+        <div class="search-container">
+          <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" fill="currentColor">
+            <path d="M14.56 12.44L11.3 9.18a5.5 5.5 0 10-2.12 2.12l3.26 3.26a1.5 1.5 0 102.12-2.12zM3 6.5A3.5 3.5 0 116.5 10 3.5 3.5 0 013 6.5z"></path>
+          </svg>
+          <input type="text" id="global-search" placeholder="Search" autocomplete="off">
+          <div class="search-dropdown" id="search-dropdown-menu">
+            <!-- Search recommendations will render here dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <nav class="header-right">
+        <ul class="nav-list">
+          <li class="nav-item active" data-tab="home">
+            <a href="#" class="nav-link">
+              <div class="nav-icon-container">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                  <path d="M23 9v2h-2v7a3 3 0 01-3 3h-4v-6h-4v6H6a3 3 0 01-3-3v-7H1V9l11-7 11 7z"></path>
+                </svg>
+              </div>
+              <span class="nav-label">Home</span>
+            </a>
+          </li>
+          <li class="nav-item" data-tab="network">
+            <a href="#" class="nav-link">
+              <div class="nav-icon-container">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                  <path d="M12 16a3 3 0 113-3 3 3 0 01-3 3zm0-10a3 3 0 113-3 3 3 0 01-3 3zm7.5 11.5a2.5 2.5 0 112.5-2.5 2.5 2.5 0 01-2.5 2.5zm-15 0A2.5 2.5 0 117 15a2.5 2.5 0 01-2.5 2.5zM12 18c-3.1 0-5.8 1.9-7 4.7l-.3.8h14.6l-.3-.8c-1.2-2.8-3.9-4.7-7-4.7zm7.5 1.5c-1.7 0-3.2 1-3.8 2.5h7.6c-.6-1.5-2.1-2.5-3.8-2.5zm-15 0c-1.7 0-3.2 1-3.8 2.5h7.6c-.6-1.5-2.1-2.5-3.8-2.5z"></path>
+                </svg>
+                <span class="badge" id="network-badge">3</span>
+              </div>
+              <span class="nav-label">My Network</span>
+            </a>
+          </li>
+          <li class="nav-item" data-tab="jobs">
+            <a href="#" class="nav-link">
+              <div class="nav-icon-container">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                  <path d="M17 6V4a2 2 0 00-2-2H9a2 2 0 00-2 2v2H2v15a1 1 0 001 1h18a1 1 0 001-1V6zM9 4h6v2H9zm11 16H4V8h16z"></path>
+                </svg>
+              </div>
+              <span class="nav-label">Jobs</span>
+            </a>
+          </li>
+          <li class="nav-item" data-tab="messaging">
+            <a href="#" class="nav-link">
+              <div class="nav-icon-container">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                  <path d="M16 4H8a7 7 0 00-7 7v10h10a7 7 0 007-7V4zm-3 8H6v-2h7v2zm5-4H6V6h12v2z"></path>
+                </svg>
+                <span class="badge" id="message-badge">1</span>
+              </div>
+              <span class="nav-label">Messaging</span>
+            </a>
+          </li>
+          <li class="nav-item" data-tab="notifications">
+            <a href="#" class="nav-link">
+              <div class="nav-icon-container">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                  <path d="M22 19H2v-2h1v-4c0-3.7 2.1-6.8 5.5-7.7V5a3.5 3.5 0 017 0v.3C18.9 6.2 21 9.3 21 13v4h1v2zm-7 2a3 3 0 01-6 0h6z"></path>
+                </svg>
+                <span class="badge" id="notify-badge">2</span>
+              </div>
+              <span class="nav-label">Notifications</span>
+            </a>
+          </li>
+          <li class="nav-item dropdown-trigger" id="profile-dropdown-trigger">
+            <a href="#" class="nav-link">
+              <div class="nav-icon-container">
+                <img src="assets/avatar-placeholder.png" alt="Profile" class="nav-avatar" id="header-avatar-img">
+              </div>
+              <span class="nav-label text-drop">
+                Me
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="12" height="12" fill="currentColor" class="nav-caret">
+                  <path d="M8 11L3 6h10z"></path>
+                </svg>
+              </span>
+            </a>
+            <!-- Me Dropdown Menu -->
+            <div class="profile-dropdown-menu" id="profile-dropdown">
+              <div class="dropdown-header">
+                <img src="assets/avatar-placeholder.png" alt="Avatar" class="dropdown-avatar" id="dropdown-avatar-img">
+                <div class="dropdown-info">
+                  <h4 class="dropdown-name" id="dropdown-profile-name">Neha Verma</h4>
+                  <p class="dropdown-headline" id="dropdown-profile-headline">Software Engineer at Google</p>
+                </div>
+              </div>
+              <button class="view-profile-btn" id="view-profile-btn">View Profile</button>
+              <div class="dropdown-divider"></div>
+              <div class="dropdown-section">
+                <h5>Account</h5>
+                <a href="#">Try Premium for Free</a>
+                <a href="#">Settings & Privacy</a>
+                <a href="#">Help</a>
+                <a href="#">Language</a>
+              </div>
+              <div class="dropdown-divider"></div>
+              <div class="dropdown-section">
+                <h5>Manage</h5>
+                <a href="#">Posts & Activity</a>
+                <a href="#">Job Posting Account</a>
+              </div>
+              <div class="dropdown-divider"></div>
+              <a href="#" class="sign-out-btn" id="sign-out-btn">Sign Out</a>
+            </div>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER (SPA ROUTER TARGET) -->
+  <main class="app-main-container">
+
+    <!-- 1. FEED / HOME VIEW -->
+    <section id="home-view" class="spa-view active">
+      <div class="view-layout three-column">
+        <!-- Left Sidebar Widget -->
+        <aside class="sidebar-left">
+          <div class="sidebar-card profile-summary-card">
+            <div class="card-bg-banner" id="feed-sidebar-banner"></div>
+            <div class="card-avatar-container">
+              <img src="assets/avatar-placeholder.png" alt="Avatar" class="card-avatar clickable" id="feed-sidebar-avatar">
+            </div>
+            <div class="card-profile-details">
+              <h3 class="card-name clickable" id="feed-sidebar-name">Neha Verma</h3>
+              <p class="card-headline" id="feed-sidebar-headline">Software Engineer at Google</p>
+            </div>
+            <div class="card-divider"></div>
+            <div class="card-stats">
+              <div class="stat-row">
+                <span class="stat-label">Profile viewers</span>
+                <span class="stat-value" id="stat-viewers-count">147</span>
+              </div>
+              <div class="stat-row">
+                <span class="stat-label">Post impressions</span>
+                <span class="stat-value" id="stat-impressions-count">1,248</span>
+              </div>
+            </div>
+            <div class="card-divider"></div>
+            <div class="card-premium-promo">
+              <span class="promo-text-light">Access exclusive tools & insights</span>
+              <a href="#" class="promo-link"><span class="yellow-square">■</span> Try Premium for Free</a>
+            </div>
+            <div class="card-divider"></div>
+            <a href="#" class="card-my-items">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" class="my-items-icon">
+                <path d="M12 1H4a1 1 0 00-1 1v13.5l5-3 5 3V2a1 1 0 00-1-1z"></path>
+              </svg>
+              <span>My items</span>
+            </a>
+          </div>
+
+          <div class="sidebar-card sticky-card recent-groups-card">
+            <div class="sticky-section-title">Recent</div>
+            <ul class="recent-list">
+              <li>
+                <span class="hash">#</span> <span class="recent-item-text">javascript</span>
+              </li>
+              <li>
+                <span class="hash">#</span> <span class="recent-item-text">webdevelopment</span>
+              </li>
+              <li>
+                <span class="hash">#</span> <span class="recent-item-text">careers</span>
+              </li>
+            </ul>
+            <div class="sticky-section-title blue-title">Groups</div>
+            <ul class="recent-list">
+              <li>
+                <span class="group-icon">👥</span> <span class="recent-item-text">Silicon Valley Tech Network</span>
+              </li>
+              <li>
+                <span class="group-icon">👥</span> <span class="recent-item-text">HTML5 Developer Association</span>
+              </li>
+            </ul>
+            <div class="card-divider"></div>
+            <a href="#" class="discover-more-link">Discover more</a>
+          </div>
+        </aside>
+
+        <!-- Feed Content -->
+        <div class="main-content-column">
+          <!-- Start a Post Card -->
+          <div class="feed-card start-post-card">
+            <div class="start-post-top">
+              <img src="assets/avatar-placeholder.png" alt="Avatar" class="post-avatar" id="start-post-avatar-img">
+              <button class="start-post-btn" id="open-post-modal-btn">Start a post</button>
+            </div>
+            <div class="start-post-actions">
+              <button class="post-action-btn photo-btn" id="media-trigger-photo">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="#378fe9">
+                  <path d="M19 4H5a3 3 0 00-3 3v10a3 3 0 003 3h14a3 3 0 003-3V7a3 3 0 00-3-3zm1 13a1 1 0 01-1 1H5a1 1 0 01-1-1v-5.6l3.5-3.5a1 1 0 011.4 0L12 12v1a1 1 0 002 0v-2.6l4.5-4.5a1 1 0 011.4 0zM17 9a1.5 1.5 0 10-1.5-1.5A1.5 1.5 0 0017 9z"></path>
+                </svg>
+                <span>Media</span>
+              </button>
+              <button class="post-action-btn job-btn" id="media-trigger-job">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="#a772e4">
+                  <path d="M17 6V4a2 2 0 00-2-2H9a2 2 0 00-2 2v2H2v15a1 1 0 001 1h18a1 1 0 001-1V6zM9 4h6v2H9zm11 16H4V8h16z"></path>
+                </svg>
+                <span>Job</span>
+              </button>
+              <button class="post-action-btn article-btn" id="media-trigger-article">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="#e7a33e">
+                  <path d="M21 3H3a2 2 0 00-2 2v14a2 2 0 002 2h18a2 2 0 002-2V5a2 2 0 00-2-2zM8 7H5v3h3zm11 10H5v-2h14zm0-4H5v-2h14zm0-4h-9V7h9z"></path>
+                </svg>
+                <span>Write article</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Sort Bar -->
+          <div class="feed-sort-container">
+            <hr class="sort-line">
+            <div class="sort-trigger">
+              <span>Sort by:</span>
+              <strong>Top</strong>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="14" height="14" fill="currentColor">
+                <path d="M8 11L3 6h10z"></path>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Post Cards target -->
+          <div id="posts-container">
+            <!-- Dynamic Post Cards go here -->
+          </div>
+        </div>
+
+        <!-- Right Sidebar Widget -->
+        <aside class="sidebar-right">
+          <div class="sidebar-card news-card">
+            <div class="news-header">
+              <h3>LinkedIn News</h3>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" class="info-icon">
+                <path d="M8 15A7 7 0 118 1a7 7 0 010 14zm0-1A6 6 0 108 2a6 6 0 000 12zm.75-8.25v5.5h-1.5v-5.5h1.5zM8 4.25a.75.75 0 110 1.5.75.75 0 010-1.5z"></path>
+              </svg>
+            </div>
+            <ul class="news-list">
+              <li>
+                <a href="#" class="news-title">Tech hiring surges by 18%</a>
+                <span class="news-meta">1d ago • 24,510 readers</span>
+              </li>
+              <li>
+                <a href="#" class="news-title">The rise of Hybrid OS setups</a>
+                <span class="news-meta">12h ago • 5,102 readers</span>
+              </li>
+              <li>
+                <a href="#" class="news-title">Remote developers see higher demand</a>
+                <span class="news-meta">2d ago • 14,892 readers</span>
+              </li>
+              <li>
+                <a href="#" class="news-title">New UI system hits the web</a>
+                <span class="news-meta">3d ago • 9,450 readers</span>
+              </li>
+              <li>
+                <a href="#" class="news-title">AI tools: Productivity booster?</a>
+                <span class="news-meta">4d ago • 32,192 readers</span>
+              </li>
+            </ul>
+            <button class="show-more-news-btn">
+              <span>Show more</span>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="14" height="14" fill="currentColor">
+                <path d="M8 11L3 6h10z"></path>
+              </svg>
+            </button>
+          </div>
+
+          <div class="sidebar-card promo-ad-card">
+            <div class="ad-top">Ad • • •</div>
+            <p class="ad-text">Jane, grow your skill set with LinkedIn Learning Premium.</p>
+            <div class="ad-logos">
+              <img src="assets/avatar-placeholder.png" alt="Avatar" class="ad-user-avatar" id="ad-avatar-img">
+              <span class="ad-linkedin-key">🔑</span>
+            </div>
+            <button class="ad-action-btn">Try for free</button>
+          </div>
+
+          <!-- Footer links -->
+          <footer class="app-footer">
+            <div class="footer-links">
+              <a href="#">About</a>
+              <a href="#">Accessibility</a>
+              <a href="#">Help Center</a>
+              <a href="#">Privacy & Terms</a>
+              <a href="#">Ad Choices</a>
+              <a href="#">Advertising</a>
+              <a href="#">Business Services</a>
+              <a href="#">Get the LinkedIn App</a>
+              <a href="#">More</a>
+            </div>
+            <div class="footer-copyright">
+              <span class="logo-text">Linked<span class="in-box">in</span></span> Corporation © 2026
+            </div>
+          </footer>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. MY NETWORK VIEW -->
+    <section id="network-view" class="spa-view">
+      <div class="view-layout two-column">
+        <!-- Left Sidebar -->
+        <aside class="network-sidebar">
+          <div class="sidebar-card clean-card">
+            <h3 class="network-title">Manage my network</h3>
+            <ul class="network-links-list">
+              <li>
+                <a href="#">
+                  <span>👥 Connections</span>
+                  <span class="network-count" id="connections-count-display">242</span>
+                </a>
+              </li>
+              <li><a href="#">📖 Contacts</a></li>
+              <li><a href="#">👤 People I Follow</a></li>
+              <li><a href="#">👥 Groups</a></li>
+              <li><a href="#">📅 Events</a></li>
+              <li><a href="#">🏢 Pages</a></li>
+              <li><a href="#">📰 Newsletters</a></li>
+              <li><a href="#"># Hashtags</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <!-- Network recommendations -->
+        <div class="network-main">
+          <!-- Pending Invitations -->
+          <div class="network-card invitations-card" id="invitations-container">
+            <div class="card-header-actions">
+              <h3>Invitations</h3>
+              <button class="see-all-btn">See all</button>
+            </div>
+            <div class="card-divider"></div>
+            <ul class="invitations-list" id="invitations-list-container">
+              <!-- Dynamic invitation items go here -->
+            </ul>
+          </div>
+
+          <!-- People you may know -->
+          <div class="network-card recommendations-card">
+            <h3>People you may know based on your profile</h3>
+            <div class="recommendations-grid" id="recommendations-grid-container">
+              <!-- Dynamic recommendation cards go here -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. JOBS VIEW -->
+    <section id="jobs-view" class="spa-view">
+      <div class="view-layout two-column">
+        <!-- Left Sidebar -->
+        <aside class="jobs-sidebar">
+          <div class="sidebar-card clean-card">
+            <ul class="network-links-list">
+              <li class="active-item"><a href="#">🔖 My Jobs (Saved)</a></li>
+              <li><a href="#">🔔 Job Alerts</a></li>
+              <li><a href="#">📈 Skill Assessments</a></li>
+              <li><a href="#">📝 Interview Prep</a></li>
+              <li><a href="#">📄 Resume Builder</a></li>
+              <li><a href="#">⚙️ Application Settings</a></li>
+            </ul>
+            <div class="card-divider"></div>
+            <button class="post-job-action-btn">Post a free job</button>
+          </div>
+        </aside>
+
+        <!-- Jobs Search & Detail Split-Pane -->
+        <div class="jobs-main">
+          <!-- Search banner -->
+          <div class="jobs-search-bar-card">
+            <h2>Find your next job</h2>
+            <div class="job-search-inputs">
+              <div class="search-input-field">
+                🔍 <input type="text" id="job-search-title" placeholder="Search by job title or keyword">
+              </div>
+              <div class="search-input-field">
+                📍 <input type="text" id="job-search-location" placeholder="City, state, or zip code">
+              </div>
+              <button class="search-jobs-btn" id="search-jobs-submit-btn">Search</button>
+            </div>
+          </div>
+
+          <!-- Job posts container -->
+          <div class="jobs-results-container">
+            <div class="jobs-results-left" id="jobs-list-container">
+              <!-- Dynamic Job posts list items render here -->
+            </div>
+            <div class="jobs-results-right" id="job-detail-panel">
+              <!-- Dynamic job details render here -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MESSAGING VIEW -->
+    <section id="messaging-view" class="spa-view">
+      <div class="messaging-container">
+        <!-- Chats list sidebar -->
+        <div class="messaging-left-panel">
+          <div class="messaging-search-header">
+            <h3>Messaging</h3>
+            <div class="header-messaging-actions">
+              <button class="msg-action-btn-circle">•••</button>
+              <button class="msg-action-btn-circle">✏️</button>
+            </div>
+          </div>
+          <div class="messaging-search-box">
+            🔍 <input type="text" id="messaging-chat-search" placeholder="Search messages">
+          </div>
+          <div class="chat-threads-list" id="chat-threads-container">
+            <!-- Dynamic message threads list goes here -->
+          </div>
+        </div>
+
+        <!-- Chat screen -->
+        <div class="messaging-right-panel" id="messaging-screen-container">
+          <!-- Active chat renders here dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. NOTIFICATIONS VIEW -->
+    <section id="notifications-view" class="spa-view">
+      <div class="view-layout three-column">
+        <!-- Left Sidebar -->
+        <aside class="notifications-sidebar">
+          <div class="sidebar-card notifications-settings-card">
+            <h3>Manage your Notifications</h3>
+            <a href="#" class="blue-link">View Settings</a>
+          </div>
+        </aside>
+
+        <!-- Notifications feed -->
+        <div class="main-content-column">
+          <div class="notifications-header-card">
+            <button class="notif-tab active-tab" id="all-notifications-btn">All</button>
+            <button class="notif-tab" id="my-posts-notifications-btn">My posts</button>
+            <button class="notif-tab" id="mentions-notifications-btn">Mentions</button>
+          </div>
+          <div class="notifications-feed-list" id="notifications-list-container">
+            <!-- Dynamic notifications items go here -->
+          </div>
+        </div>
+
+        <!-- Right Ad Sidebar -->
+        <aside class="sidebar-right">
+          <div class="sidebar-card promo-ad-card">
+            <div class="ad-top">Ad • • •</div>
+            <p class="ad-text">Discover who is hiring in your field on LinkedIn Jobs.</p>
+            <button class="ad-action-btn">Explore Jobs</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 6. PROFILE VIEW -->
+    <section id="profile-view" class="spa-view">
+      <div class="view-layout profile-layout">
+        <!-- Main profile components -->
+        <div class="profile-main-column">
+          <!-- Profile Card -->
+          <div class="profile-card header-profile-card">
+            <div class="profile-banner-bg" id="profile-banner-display"></div>
+            <div class="profile-top-avatar-bar">
+              <div class="profile-avatar-wrapper">
+                <img src="assets/avatar-placeholder.png" alt="Profile avatar" class="profile-avatar-large" id="profile-avatar-display">
+              </div>
+              <button class="profile-edit-btn-circle" id="edit-profile-header-btn" title="Edit header info">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                  <path d="M21.13 2.86a3 3 0 00-4.24 0L3.92 15.83a1 1 0 00-.26.46l-1.62 5.72a1 1 0 001.2 1.2l5.72-1.62a1 1 0 00.46-.26L22.38 8.1a3 3 0 00-1.25-5.24zM16.1 6L18 7.9 7.4 18.5H5.5v-1.9zm3.8-1.9a1 1 0 010 1.4L18.8 6.6 16.9 4.7l1.1-1.1a1 1 0 011.4 0z"></path>
+                </svg>
+              </button>
+            </div>
+            <div class="profile-header-details">
+              <div class="profile-details-left">
+                <h1 class="profile-fullname" id="profile-fullname-display">Neha Verma</h1>
+                <p class="profile-headline-text" id="profile-headline-display">Software Engineer at Google | Tech Content Creator</p>
+                <div class="profile-location-bar">
+                  <span class="profile-location" id="profile-location-display">San Francisco, CA</span>
+                  <span class="dot-separator">•</span>
+                  <a href="#" class="profile-connections-link"><span id="profile-connections-count">242</span> connections</a>
+                </div>
+                <div class="profile-buttons-row">
+                  <button class="profile-cta-btn blue-cta">Open to</button>
+                  <button class="profile-cta-btn outline-cta">Add profile section</button>
+                  <button class="profile-cta-btn outline-cta-dark">More</button>
+                </div>
+              </div>
+              <div class="profile-details-right">
+                <div class="profile-org-item clickable">
+                  <span class="org-logo-placeholder">🏢</span>
+                  <span class="org-name" id="profile-current-company-display">Google</span>
+                </div>
+                <div class="profile-org-item clickable">
+                  <span class="org-logo-placeholder">🎓</span>
+                  <span class="org-name" id="profile-current-edu-display">Stanford University</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- About Card -->
+          <div class="profile-card about-profile-card">
+            <div class="section-header">
+              <h2>About</h2>
+              <button class="profile-edit-btn-circle" id="edit-profile-about-btn" title="Edit about section">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                  <path d="M21.13 2.86a3 3 0 00-4.24 0L3.92 15.83a1 1 0 00-.26.46l-1.62 5.72a1 1 0 001.2 1.2l5.72-1.62a1 1 0 00.46-.26L22.38 8.1a3 3 0 00-1.25-5.24zM16.1 6L18 7.9 7.4 18.5H5.5v-1.9zm3.8-1.9a1 1 0 010 1.4L18.8 6.6 16.9 4.7l1.1-1.1a1 1 0 011.4 0z"></path>
+                </svg>
+              </button>
+            </div>
+            <p class="about-summary-content" id="profile-about-display">
+              Full-stack developer passionate about building clean, accessible, and user-centric interfaces. Experienced in modern frontend architectures, CSS methodologies, and interactive user experiences.
+            </p>
+          </div>
+
+          <!-- Experience Card -->
+          <div class="profile-card timeline-profile-card">
+            <div class="section-header">
+              <h2>Experience</h2>
+              <div class="section-actions-row">
+                <button class="profile-edit-btn-circle" id="add-experience-btn" title="Add experience">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path d="M20 13h-7v7h-2v-7H4v-2h7V4h2v7h7z"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <ul class="timeline-items-list" id="profile-experience-list">
+              <!-- Dynamic Experience list elements render here -->
+            </ul>
+          </div>
+
+          <!-- Education Card -->
+          <div class="profile-card timeline-profile-card">
+            <div class="section-header">
+              <h2>Education</h2>
+              <div class="section-actions-row">
+                <button class="profile-edit-btn-circle" id="add-education-btn" title="Add education">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path d="M20 13h-7v7h-2v-7H4v-2h7V4h2v7h7z"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <ul class="timeline-items-list" id="profile-education-list">
+              <!-- Dynamic Education list elements render here -->
+            </ul>
+          </div>
+
+          <!-- Skills Card -->
+          <div class="profile-card skills-profile-card">
+            <div class="section-header">
+              <h2>Skills</h2>
+              <div class="section-actions-row">
+                <button class="profile-edit-btn-circle" id="add-skill-btn" title="Add skill">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path d="M20 13h-7v7h-2v-7H4v-2h7V4h2v7h7z"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="skills-showcase" id="profile-skills-list">
+              <!-- Dynamic Skills render here -->
+            </div>
+          </div>
+
+          <!-- Certifications Card -->
+          <div class="profile-card timeline-profile-card">
+            <div class="section-header">
+              <h2>Certifications</h2>
+              <div class="section-actions-row">
+                <button class="profile-edit-btn-circle" id="add-certification-btn" title="Add certification">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path d="M20 13h-7v7h-2v-7H4v-2h7V4h2v7h7z"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <ul class="timeline-items-list" id="profile-certifications-list">
+              <!-- Dynamic Certifications list elements render here -->
+            </ul>
+          </div>
+
+          <!-- Achievements Card -->
+          <div class="profile-card timeline-profile-card">
+            <div class="section-header">
+              <h2>Achievements</h2>
+              <div class="section-actions-row">
+                <button class="profile-edit-btn-circle" id="add-achievement-btn" title="Add achievement">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path d="M20 13h-7v7h-2v-7H4v-2h7V4h2v7h7z"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <ul class="timeline-items-list" id="profile-achievements-list">
+              <!-- Dynamic Achievements list elements render here -->
+            </ul>
+          </div>
+        </div>
+
+        <!-- Sidebar profiles list -->
+        <aside class="profile-sidebar-column">
+          <div class="sidebar-card profile-sidebar-card">
+            <h3>People also viewed</h3>
+            <ul class="people-list">
+              <li>
+                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%2356687a'/><circle cx='50' cy='40' r='18' fill='%23ffffff'/><path d='M22,82 C22,65 78,65 78,82 Z' fill='%23ffffff'/></svg>" alt="Avatar" class="avatar-small">
+                <div class="people-info">
+                  <a href="#" class="people-name">Alex Rivera</a>
+                  <p class="people-headline">UX Researcher at Figma</p>
+                  <button class="connect-action-btn-mini">Connect</button>
+                </div>
+              </li>
+              <li>
+                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23e7a33e'/><circle cx='50' cy='40' r='18' fill='%23ffffff'/><path d='M22,82 C22,65 78,65 78,82 Z' fill='%23ffffff'/></svg>" alt="Avatar" class="avatar-small">
+                <div class="people-info">
+                  <a href="#" class="people-name">Michael Chang</a>
+                  <p class="people-headline">Senior Staff Designer at Slack</p>
+                  <button class="connect-action-btn-mini">Connect</button>
+                </div>
+              </li>
+              <li>
+                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23f5987e'/><circle cx='50' cy='40' r='18' fill='%23ffffff'/><path d='M22,82 C22,65 78,65 78,82 Z' fill='%23ffffff'/></svg>" alt="Avatar" class="avatar-small">
+                <div class="people-info">
+                  <a href="#" class="people-name">Sarah Jenkins</a>
+                  <p class="people-headline">Engineering Director at Stripe</p>
+                  <button class="connect-action-btn-mini">Connect</button>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MOBILE BOTTOM NAVIGATION (Matches global theme, visible on screen widths < 768px) -->
+  <nav class="mobile-bottom-nav">
+    <div class="mobile-nav-item active" data-tab="home">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+        <path d="M23 9v2h-2v7a3 3 0 01-3 3h-4v-6h-4v6H6a3 3 0 01-3-3v-7H1V9l11-7 11 7z"></path>
+      </svg>
+      <span>Home</span>
+    </div>
+    <div class="mobile-nav-item" data-tab="network">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+        <path d="M12 16a3 3 0 113-3 3 3 0 01-3 3zm0-10a3 3 0 113-3 3 3 0 01-3 3zm7.5 11.5a2.5 2.5 0 112.5-2.5 2.5 2.5 0 01-2.5 2.5zm-15 0A2.5 2.5 0 117 15a2.5 2.5 0 01-2.5 2.5z"></path>
+      </svg>
+      <span>Network</span>
+    </div>
+    <div class="mobile-nav-item" data-tab="jobs">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+        <path d="M17 6V4a2 2 0 00-2-2H9a2 2 0 00-2 2v2H2v15a1 1 0 001 1h18a1 1 0 001-1V6zM9 4h6v2H9zm11 16H4V8h16z"></path>
+      </svg>
+      <span>Jobs</span>
+    </div>
+    <div class="mobile-nav-item" data-tab="messaging">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+        <path d="M16 4H8a7 7 0 00-7 7v10h10a7 7 0 007-7V4zm-3 8H6v-2h7v2zm5-4H6V6h12v2z"></path>
+      </svg>
+      <span>Messaging</span>
+    </div>
+    <div class="mobile-nav-item" data-tab="notifications">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+        <path d="M22 19H2v-2h1v-4c0-3.7 2.1-6.8 5.5-7.7V5a3.5 3.5 0 017 0v.3C18.9 6.2 21 9.3 21 13v4h1v2zm-7 2a3 3 0 01-6 0h6z"></path>
+      </svg>
+      <span>Notifications</span>
+    </div>
+  </nav>
+
+  <!-- MODALS SYSTEM -->
+  <div class="modal-overlay" id="modal-overlay-bg">
+
+    <!-- 1. Start a Post Modal -->
+    <div class="modal-card" id="post-create-modal">
+      <div class="modal-header">
+        <h2>Create a post</h2>
+        <button class="modal-close-btn" id="close-post-modal-btn">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-user-profile">
+          <img src="assets/avatar-placeholder.png" alt="Profile" class="modal-profile-avatar" id="modal-post-avatar-img">
+          <div class="modal-user-meta">
+            <h4 id="modal-post-fullname">Neha Verma</h4>
+            <div class="post-setting-dropdown">
+              🌐 Anyone
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="10" height="10" fill="currentColor">
+                <path d="M8 11L3 6h10z"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <textarea id="post-textarea" placeholder="What do you want to talk about?" rows="6"></textarea>
+        <!-- Optional preview media container -->
+        <div class="modal-media-preview-container" id="post-media-preview">
+          <!-- Dynamically previewed image will show here -->
+        </div>
+        <div class="hashtags-selector">
+          <button class="hashtag-suggest-btn" id="hashtag-suggest-javascript">#javascript</button>
+          <button class="hashtag-suggest-btn" id="hashtag-suggest-hiring">#hiring</button>
+          <button class="hashtag-suggest-btn" id="hashtag-suggest-career">#career</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div class="modal-toolbar">
+          <button class="toolbar-btn" title="Add a photo" id="toolbar-btn-photo">
+            📷
+          </button>
+          <button class="toolbar-btn" title="Add a video" id="toolbar-btn-video">
+            🎥
+          </button>
+          <button class="toolbar-btn" title="Add a document" id="toolbar-btn-doc">
+            📄
+          </button>
+        </div>
+        <button class="modal-action-btn primary-btn disabled-btn" id="submit-post-btn" disabled>Post</button>
+      </div>
+    </div>
+
+    <!-- 2. Edit Profile Header Modal -->
+    <div class="modal-card" id="profile-header-edit-modal">
+      <div class="modal-header">
+        <h2>Edit intro</h2>
+        <button class="modal-close-btn" id="close-header-modal-btn">✕</button>
+      </div>
+      <div class="modal-body scrollable-body">
+        <div class="form-group">
+          <label for="edit-fullname-input">Full Name *</label>
+          <input type="text" id="edit-fullname-input">
+        </div>
+        <div class="form-group">
+          <label for="edit-headline-input">Headline *</label>
+          <textarea id="edit-headline-input" rows="2"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="edit-current-company">Current Company</label>
+          <input type="text" id="edit-current-company">
+        </div>
+        <div class="form-group">
+          <label for="edit-current-edu">Current Education</label>
+          <input type="text" id="edit-current-edu">
+        </div>
+        <div class="form-group">
+          <label for="edit-location-input">Location</label>
+          <input type="text" id="edit-location-input">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="modal-action-btn secondary-btn" id="cancel-header-modal-btn">Cancel</button>
+        <button class="modal-action-btn primary-btn" id="save-profile-header-btn">Save</button>
+      </div>
+    </div>
+
+    <!-- 3. Edit Profile About Modal -->
+    <div class="modal-card" id="profile-about-edit-modal">
+      <div class="modal-header">
+        <h2>Edit about</h2>
+        <button class="modal-close-btn" id="close-about-modal-btn">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="edit-about-input">Summary</label>
+          <textarea id="edit-about-input" rows="8"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="modal-action-btn secondary-btn" id="cancel-about-modal-btn">Cancel</button>
+        <button class="modal-action-btn primary-btn" id="save-profile-about-btn">Save</button>
+      </div>
+    </div>
+
+    <!-- 4. Add/Edit Experience Modal -->
+    <div class="modal-card" id="profile-experience-modal">
+      <div class="modal-header">
+        <h2 id="experience-modal-title">Add experience</h2>
+        <button class="modal-close-btn" id="close-experience-modal-btn">✕</button>
+      </div>
+      <div class="modal-body scrollable-body">
+        <input type="hidden" id="edit-experience-index">
+        <div class="form-group">
+          <label for="exp-title-input">Title *</label>
+          <input type="text" id="exp-title-input" placeholder="e.g. Retail Sales Associate">
+        </div>
+        <div class="form-group">
+          <label for="exp-company-input">Company name *</label>
+          <input type="text" id="exp-company-input" placeholder="e.g. Microsoft">
+        </div>
+        <div class="form-group">
+          <label for="exp-location-input">Location</label>
+          <input type="text" id="exp-location-input" placeholder="e.g. Seattle, WA">
+        </div>
+        <div class="row-fields">
+          <div class="form-group">
+            <label for="exp-start-input">Start date *</label>
+            <input type="text" id="exp-start-input" placeholder="e.g. Jan 2022">
+          </div>
+          <div class="form-group">
+            <label for="exp-end-input">End date *</label>
+            <input type="text" id="exp-end-input" placeholder="e.g. Present">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="exp-desc-input">Description</label>
+          <textarea id="exp-desc-input" rows="4"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="modal-action-btn delete-action-btn hide-btn" id="delete-experience-btn">Delete experience</button>
+        <div class="modal-footer-right-buttons">
+          <button class="modal-action-btn secondary-btn" id="cancel-experience-modal-btn">Cancel</button>
+          <button class="modal-action-btn primary-btn" id="save-experience-btn">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Add/Edit Education Modal -->
+    <div class="modal-card" id="profile-education-modal">
+      <div class="modal-header">
+        <h2 id="education-modal-title">Add education</h2>
+        <button class="modal-close-btn" id="close-education-modal-btn">✕</button>
+      </div>
+      <div class="modal-body scrollable-body">
+        <input type="hidden" id="edit-education-index">
+        <div class="form-group">
+          <label for="edu-school-input">School *</label>
+          <input type="text" id="edu-school-input" placeholder="e.g. Stanford University">
+        </div>
+        <div class="form-group">
+          <label for="edu-degree-input">Degree *</label>
+          <input type="text" id="edu-degree-input" placeholder="e.g. Bachelor's degree">
+        </div>
+        <div class="form-group">
+          <label for="edu-field-input">Field of study</label>
+          <input type="text" id="edu-field-input" placeholder="e.g. Computer Science">
+        </div>
+        <div class="row-fields">
+          <div class="form-group">
+            <label for="edu-start-input">Start Year *</label>
+            <input type="text" id="edu-start-input" placeholder="e.g. 2018">
+          </div>
+          <div class="form-group">
+            <label for="edu-end-input">End Year (or Expected) *</label>
+            <input type="text" id="edu-end-input" placeholder="e.g. 2022">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="modal-action-btn delete-action-btn hide-btn" id="delete-education-btn">Delete education</button>
+        <div class="modal-footer-right-buttons">
+          <button class="modal-action-btn secondary-btn" id="cancel-education-modal-btn">Cancel</button>
+          <button class="modal-action-btn primary-btn" id="save-education-btn">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. Add Skill Modal -->
+    <div class="modal-card" id="profile-skill-modal">
+      <div class="modal-header">
+        <h2>Add skill</h2>
+        <button class="modal-close-btn" id="close-skill-modal-btn">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="skill-name-input">Skill *</label>
+          <input type="text" id="skill-name-input" placeholder="e.g. React.js, UI/UX Design, Python">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="modal-action-btn secondary-btn" id="cancel-skill-modal-btn">Cancel</button>
+        <button class="modal-action-btn primary-btn" id="save-skill-btn">Save</button>
+      </div>
+    </div>
+
+    <!-- Add/Edit Certification Modal -->
+    <div class="modal-card" id="profile-certification-modal">
+      <div class="modal-header">
+        <h2 id="certification-modal-title">Add certification</h2>
+        <button class="modal-close-btn" id="close-certification-modal-btn">✕</button>
+      </div>
+      <div class="modal-body scrollable-body">
+        <input type="hidden" id="edit-certification-index">
+        <div class="form-group">
+          <label for="cert-name-input">Name *</label>
+          <input type="text" id="cert-name-input" placeholder="e.g. Certified ScrumMaster (CSM)">
+        </div>
+        <div class="form-group">
+          <label for="cert-org-input">Issuing organization *</label>
+          <input type="text" id="cert-org-input" placeholder="e.g. Scrum Alliance">
+        </div>
+        <div class="row-fields">
+          <div class="form-group">
+            <label for="cert-issue-input">Issue date *</label>
+            <input type="text" id="cert-issue-input" placeholder="e.g. Jan 2024">
+          </div>
+          <div class="form-group">
+            <label for="cert-expire-input">Expiration date</label>
+            <input type="text" id="cert-expire-input" placeholder="e.g. Jan 2026 or None">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="cert-id-input">Credential ID</label>
+          <input type="text" id="cert-id-input">
+        </div>
+        <div class="form-group">
+          <label for="cert-url-input">Credential URL</label>
+          <input type="text" id="cert-url-input" placeholder="e.g. https://credentials.org/123">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="modal-action-btn delete-action-btn hide-btn" id="delete-certification-btn">Delete certification</button>
+        <div class="modal-footer-right-buttons">
+          <button class="modal-action-btn secondary-btn" id="cancel-certification-modal-btn">Cancel</button>
+          <button class="modal-action-btn primary-btn" id="save-certification-btn">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add/Edit Achievement Modal -->
+    <div class="modal-card" id="profile-achievement-modal">
+      <div class="modal-header">
+        <h2 id="achievement-modal-title">Add achievement</h2>
+        <button class="modal-close-btn" id="close-achievement-modal-btn">✕</button>
+      </div>
+      <div class="modal-body scrollable-body">
+        <input type="hidden" id="edit-achievement-index">
+        <div class="form-group">
+          <label for="ach-title-input">Title *</label>
+          <input type="text" id="ach-title-input" placeholder="e.g. 1st Place at Hackathon">
+        </div>
+        <div class="form-group">
+          <label for="ach-issuer-input">Associated with / Issuer *</label>
+          <input type="text" id="ach-issuer-input" placeholder="e.g. Stanford University">
+        </div>
+        <div class="form-group">
+          <label for="ach-date-input">Date *</label>
+          <input type="text" id="ach-date-input" placeholder="e.g. Dec 2023">
+        </div>
+        <div class="form-group">
+          <label for="ach-desc-input">Description</label>
+          <textarea id="ach-desc-input" rows="4" placeholder="Brief details about the honor, award, or milestone..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="modal-action-btn delete-action-btn hide-btn" id="delete-achievement-btn">Delete achievement</button>
+        <div class="modal-footer-right-buttons">
+          <button class="modal-action-btn secondary-btn" id="cancel-achievement-modal-btn">Cancel</button>
+          <button class="modal-action-btn primary-btn" id="save-achievement-btn">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. Easy Apply Job Modal -->
+    <div class="modal-card" id="job-apply-modal">
+      <div class="modal-header">
+        <h2>Easy Apply</h2>
+        <button class="modal-close-btn" id="close-job-apply-modal-btn">✕</button>
+      </div>
+      <div class="modal-body scrollable-body">
+        <div class="job-application-summary">
+          <h4 id="apply-modal-job-title">Front End Developer</h4>
+          <p id="apply-modal-company-info">Tech Corp • Remote</p>
+        </div>
+        <div class="card-divider" style="margin: 15px 0;"></div>
+        <div class="form-group">
+          <label for="apply-fullname">Full Name *</label>
+          <input type="text" id="apply-fullname" value="Neha Verma">
+        </div>
+        <div class="form-group">
+          <label for="apply-email">Email Address *</label>
+          <input type="email" id="apply-email" value="neha.verma@example.com">
+        </div>
+        <div class="form-group">
+          <label for="apply-phone">Phone Number *</label>
+          <input type="text" id="apply-phone" placeholder="e.g. +1 (555) 019-2834">
+        </div>
+        <div class="form-group">
+          <label>Resume (Optional)</label>
+          <div class="resume-upload-box">
+            <span>📄 Upload Resume (PDF, DOCX)</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="modal-action-btn secondary-btn" id="cancel-job-apply-modal-btn">Cancel</button>
+        <button class="modal-action-btn primary-btn" id="submit-job-application-btn">Submit Application</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
